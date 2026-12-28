@@ -109,16 +109,17 @@ function formatCurrency(
 }
 
 export default function Gifts() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "start 0.1"],
   });
-  const panelY = useTransform(scrollYProgress, [0, 1], [110, 0]);
+  const panelY = useTransform(scrollYProgress, [0, 1], [150, 0]);
+  const panelScaleX = useTransform(scrollYProgress, [0, 1], [0.90, 1]);
   const panelRadius = useTransform(scrollYProgress, [0, 1], [40, 0]);
   const headingY = useTransform(scrollYProgress, [0, 0.85], [42, 0]);
-  const headingOpacity = useTransform(scrollYProgress, [0.1, 0.85], [0.82, 1]);
+  const headingOpacity = useTransform(scrollYProgress, [0.12, 0.95], [0.45, 1]);
 
   const [showAll, setShowAll] =
     useState(false);
@@ -174,26 +175,18 @@ export default function Gifts() {
     <>
       <section
         id="presentes"
-        ref={sectionRef}
         className={styles.section}
       >
-        <motion.div
-          className={styles.entryPanel}
-          style={{
-            y: reduceMotion ? 0 : panelY,
-            borderTopLeftRadius: reduceMotion ? 0 : panelRadius,
-            borderTopRightRadius: reduceMotion ? 0 : panelRadius,
-          }}
-        >
-        <EarthOrnaments
-          variant="gifts"
-        />
-
-        <div
-          className={
-            styles.contentLayer
-          }
-        >
+        <div ref={sectionRef} className={styles.transition}>
+          <motion.div
+            className={styles.entryPanel}
+            style={{
+              y: reduceMotion ? 0 : panelY,
+              scaleX: reduceMotion ? 1 : panelScaleX,
+              borderRadius: reduceMotion ? 0 : panelRadius,
+            }}
+          >
+            <EarthOrnaments variant="gifts" />
           <motion.div
             className={styles.heading}
             style={{
@@ -226,7 +219,11 @@ export default function Gifts() {
               enviado diretamente via Pix.
             </p>
           </motion.div>
+          </motion.div>
+        </div>
 
+        <div className={styles.giftBody}>
+          <div className={styles.contentLayer}>
           <div className={styles.grid}>
             {visibleGifts.map((gift) => {
               const unavailable =
@@ -404,8 +401,8 @@ export default function Gifts() {
               </button>
             </div>
           )}
+          </div>
         </div>
-        </motion.div>
       </section>
 
       {selectedGift && (

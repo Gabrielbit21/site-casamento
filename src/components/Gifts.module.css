@@ -1,6 +1,12 @@
 .section {
   position: relative;
   width: 100%;
+  background: var(--cream-light);
+}
+
+.transition {
+  position: relative;
+  width: 100%;
   overflow: hidden;
   background: var(--cream-light);
 }
@@ -8,12 +14,24 @@
 .entryPanel {
   position: relative;
   width: 100%;
-  padding: 5rem clamp(1.25rem, 5vw, 4rem) 9rem;
+  min-height: clamp(23rem, 58svh, 36rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 7svh, 5rem) clamp(1.25rem, 5vw, 4rem);
   overflow: hidden;
+  transform-origin: center bottom;
   background: var(--olive-dark);
   color: var(--cream-light);
-  box-shadow: 0 -18px 45px rgba(39, 44, 34, 0.12);
+  box-shadow: 0 -25px 80px rgba(39, 44, 34, 0.12);
   will-change: transform, border-radius;
+}
+
+.giftBody {
+  position: relative;
+  background: var(--olive-dark);
+  color: var(--cream-light);
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 9rem;
 }
 
 .contentLayer {
@@ -28,12 +46,11 @@
       760px
     );
 
-  margin:
-    0
-    auto
-    4.5rem;
-
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
   text-align: center;
+  will-change: transform, opacity;
 }
 
 .label {
@@ -808,11 +825,7 @@
 @media (
   max-width: 1000px
 ) {
-  .entryPanel {
-    padding-top: 4.5rem;
-  }
-
-  .grid {
+   .grid {
     width:
       min(
         100%,
@@ -831,14 +844,12 @@
   max-width: 650px
 ) {
   .entryPanel {
-    padding:
-      4rem
-      1.2rem
-      7rem;
+    min-height: clamp(21rem, 58svh, 32rem);
+    padding: clamp(3rem, 7svh, 5rem) 1.2rem;
   }
 
-  .heading {
-    margin-bottom: 3.5rem;
+  .giftBody {
+    padding: 1.5rem 1.2rem 7rem;
   }
 
   .title {
