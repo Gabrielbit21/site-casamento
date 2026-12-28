@@ -42,7 +42,15 @@ const navigationItems = [
   },
 ];
 
-export default function FloatingMenu() {
+export default function FloatingMenu({ greatDay = false, preview = false, hasMenu = false }: { greatDay?: boolean; preview?: boolean; hasMenu?: boolean }) {
+  const items = greatDay ? [
+    { label: "O grande dia", target: "inicio" },
+    { label: "Locais do casamento", target: "casamento" },
+    { label: "Mural de momentos", target: "momentos" },
+    ...(hasMenu ? [{ label: "Cardápio", target: "cardapio" }] : []),
+    { label: "Livro de mensagens", target: "mensagens" },
+    { label: "Lista de presentes", target: "presentes" },
+  ] : navigationItems;
   const [
     visible,
     setVisible,
@@ -74,7 +82,7 @@ export default function FloatingMenu() {
           0.75;
 
         setVisible(
-          window.scrollY >
+          greatDay || window.scrollY >
             showAfter
         );
       };
@@ -95,7 +103,7 @@ export default function FloatingMenu() {
         handleScroll
       );
     };
-  }, []);
+  }, [greatDay]);
 
   useEffect(() => {
     const handleRSVPState =
@@ -197,6 +205,10 @@ export default function FloatingMenu() {
     (
       target: string
     ) => {
+      if (greatDay && target === "presentes") {
+        window.location.href = preview ? "/presentes?modo=grande-dia" : "/presentes";
+        return;
+      }
       const element =
         document.getElementById(
           target
@@ -231,7 +243,7 @@ export default function FloatingMenu() {
   const openMomentsUpload =
     () => {
       window.location.href =
-        "/momentos";
+        preview ? "/momentos?modo=grande-dia" : "/momentos";
     };
 
   return (
@@ -273,7 +285,7 @@ export default function FloatingMenu() {
           }
           aria-label="Navegação rápida"
         >
-          {navigationItems.map(
+          {items.map(
             (item) => (
               <button
                 key={
@@ -318,6 +330,7 @@ export default function FloatingMenu() {
             styles.actions
           }
         >
+          {!greatDay && (
           <button
             type="button"
             onClick={
@@ -351,6 +364,7 @@ export default function FloatingMenu() {
               </small>
             </span>
           </button>
+          )}
 
           <button
             type="button"

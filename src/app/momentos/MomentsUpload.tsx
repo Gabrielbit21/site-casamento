@@ -180,7 +180,9 @@ async function prepareImage(
   return blob;
 }
 
-export default function MomentsUpload() {
+export default function MomentsUpload({ preview = false }: { preview?: boolean }) {
+  const homeHref = preview ? "/?modo=grande-dia" : "/";
+  const momentsHref = homeHref + "#momentos";
   const cameraInputRef =
     useRef<HTMLInputElement>(
       null
@@ -253,7 +255,7 @@ export default function MomentsUpload() {
       window.setTimeout(
         () => {
           window.location.href =
-            "/#momentos";
+            momentsHref;
         },
         2200
       );
@@ -263,7 +265,7 @@ export default function MomentsUpload() {
         timeout
       );
     };
-  }, [state]);
+  }, [state, momentsHref]);
 
   const chooseFile = (
     selectedFile:
@@ -352,6 +354,10 @@ export default function MomentsUpload() {
         return;
       }
 
+      if (preview) {
+        setState("success");
+        return;
+      }
       setState(
         "uploading"
       );
@@ -526,10 +532,7 @@ export default function MomentsUpload() {
               styles.successMessage
             }
           >
-            Sua foto já foi
-            enviada e pode ser
-            visualizada no Mural
-            de Momentos.
+            {preview ? "Teste concluído! Nenhuma foto foi publicada." : "Sua foto já foi enviada e pode ser visualizada no Mural de Momentos."}
           </p>
         </div>
       </main>
@@ -548,7 +551,7 @@ export default function MomentsUpload() {
         }
       >
         <Link
-          href="/"
+          href={homeHref}
           className={
             styles.brand
           }
@@ -561,7 +564,7 @@ export default function MomentsUpload() {
         </Link>
 
         <Link
-          href="/#momentos"
+          href={momentsHref}
           className={
             styles.backLink
           }
@@ -589,6 +592,7 @@ export default function MomentsUpload() {
             28.08.2027
           </p>
 
+          {preview && <p role="status">Prévia de teste — nenhuma foto será publicada.</p>}
           <h1>
             Compartilhe o seu
             olhar.

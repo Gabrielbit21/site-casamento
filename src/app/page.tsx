@@ -7,10 +7,20 @@ import MomentsFeed from "@/components/MomentsFeed";
 import Gifts from "@/components/Gifts";
 import FloatingMenu from "@/components/FloatingMenu";
 import RSVPModal from "@/components/RSVPModal";
+import GrandDay from "@/components/GrandDay";
+import WeddingModeRefresh from "@/components/WeddingModeRefresh";
+import { readWeddingMode, type WeddingSearchParams } from "@/lib/weddingMode";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home({ searchParams }: { searchParams: WeddingSearchParams }) {
+  const query = await searchParams;
+  const preview = query.modo === "grande-dia";
+  const mode = preview ? "grande-dia" : (await readWeddingMode()) ?? "pre";
+  if (mode === "grande-dia") return <GrandDay preview={preview} />;
   return (
     <main>
+      <WeddingModeRefresh mode="pre" />
       <Hero />
 
       <div id="fotos">

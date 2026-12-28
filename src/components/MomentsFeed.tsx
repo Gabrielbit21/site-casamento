@@ -53,7 +53,7 @@ function formatMomentDate(
   );
 }
 
-export default function MomentsFeed() {
+export default function MomentsFeed({ preview = false }: { preview?: boolean }) {
   const [
     posts,
     setPosts,
@@ -255,6 +255,7 @@ export default function MomentsFeed() {
     async (
       postId: string
     ) => {
+      if (preview) return;
       if (
         likingPostIds.has(
           postId
@@ -585,7 +586,7 @@ export default function MomentsFeed() {
         </p>
 
         <Link
-          href="/momentos"
+          href={preview ? "/momentos?modo=grande-dia" : "/momentos"}
           className={
             styles.uploadLink
           }

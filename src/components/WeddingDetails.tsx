@@ -67,7 +67,7 @@ const calendarDates =
 const googleCalendarUrl =
   `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calendarTitle}&dates=${calendarDates}&details=${calendarDetails}&location=${calendarLocation}&ctz=America/Sao_Paulo`;
 
-export default function WeddingDetails() {
+export default function WeddingDetails({ greatDay = false }: { greatDay?: boolean }) {
   return (
     <section
       id="casamento"
@@ -101,6 +101,7 @@ export default function WeddingDetails() {
             Cerimônia · Cataguases · Minas Gerais
           </p>
 
+          {!greatDay && (<>
           <div
             className="wedding-top-actions"
             style={{
@@ -128,6 +129,7 @@ export default function WeddingDetails() {
           </div>
 
           <WeddingCountdown />
+          </>)}
         </div>
 
         <div className="wedding-main-grid">
