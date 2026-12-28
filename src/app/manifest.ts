@@ -9,16 +9,16 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#3f4635",
+    background_color: "#f8f6f4",
     theme_color: "#3f4635",
     icons: [
       {
-        src: "/pwa-icon-192?v=gl2",
+        src: "/images/monograma-gl-splash-192.png",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/pwa-icon-512?v=gl2",
+        src: "/images/monograma-gl-splash-512.png",
         sizes: "512x512",
         type: "image/png",
       },
