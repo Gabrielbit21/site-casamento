@@ -7,6 +7,7 @@
 .label {
   margin: 0 auto 1.4rem;
   padding-inline: 0.2rem;
+  scroll-margin-top: 1.5rem;
   text-align: center;
   font-family: var(--font-manrope), sans-serif;
   font-size: 0.62rem;
@@ -53,37 +54,72 @@
   z-index: 1;
 }
 
-.toggle {
+.moreOverlay {
   position: absolute;
-  z-index: 3;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: rgba(20, 22, 18, 0.58);
+  color: #fff;
+  padding-bottom: 0.9rem;
+  pointer-events: none;
+}
+
+.moreCount {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(1.65rem, 7vw, 2.35rem);
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.moreLabel {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   min-height: 46px;
-  padding: 0.7rem 1.45rem;
+  padding: 0.7rem 1.3rem;
   white-space: nowrap;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   color: white;
-  background: rgba(63, 70, 53, 0.9);
+  background: rgba(63, 70, 53, 0.94);
   box-shadow: 0 6px 22px rgba(20, 22, 18, 0.2);
   font-family: var(--font-manrope), sans-serif;
   font-size: 0.65rem;
   font-weight: 600;
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.16em;
   cursor: pointer;
   transition: background 0.25s ease;
 }
 
-.toggle span {
-  font-size: 1rem;
-  line-height: 1;
-  letter-spacing: 0;
+.toggle svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  display: block;
+}
+
+.previewToggle {
+  position: absolute;
+  z-index: 3;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .toggle:hover, .toggle:focus-visible {
@@ -92,23 +128,96 @@
 
 .expandedGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 390px));
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  width: min(100%, 796px);
+  width: min(100%, 390px);
   margin: 0 auto;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+}
+
+.collapseRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: clamp(0.55rem, 2vh, 1rem);
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: #161914;
+  color: white;
+  isolation: isolate;
+}
+
+.lightboxTop {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lightboxStage {
+  position: relative;
+  width: min(100%, 1200px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.lightboxButton {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+  cursor: pointer;
+}
+
+.lightboxButton svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.lightboxButton:hover, .lightboxButton:focus-visible {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.lightboxControls {
+  width: min(100%, 252px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: center;
+  justify-items: center;
+}
+
+.counter {
+  grid-column: 2;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 @media (max-width: 650px) {
   .label {
     font-size: 0.58rem;
     letter-spacing: 0.23em;
-  }
-
-  .expandedGrid {
-    width: min(100%, 390px);
-    grid-template-columns: minmax(0, 1fr);
   }
 }
