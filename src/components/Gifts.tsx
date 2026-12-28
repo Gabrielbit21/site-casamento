@@ -115,10 +115,10 @@ export default function Gifts() {
     target: sectionRef,
     offset: ["start end", "start 0.1"],
   });
-  const panelY = useTransform(scrollYProgress, [0, 1], [150, 0]);
+  const panelY = useTransform(scrollYProgress, [0, 1], [110, 0]);
   const panelRadius = useTransform(scrollYProgress, [0, 1], [40, 0]);
   const headingY = useTransform(scrollYProgress, [0, 0.85], [42, 0]);
-  const headingOpacity = useTransform(scrollYProgress, [0.12, 0.95], [0.45, 1]);
+  const headingOpacity = useTransform(scrollYProgress, [0.1, 0.85], [0.82, 1]);
 
   const [showAll, setShowAll] =
     useState(false);
@@ -178,14 +178,13 @@ export default function Gifts() {
         className={styles.section}
       >
         <motion.div
-          aria-hidden="true"
           className={styles.entryPanel}
           style={{
             y: reduceMotion ? 0 : panelY,
             borderTopLeftRadius: reduceMotion ? 0 : panelRadius,
             borderTopRightRadius: reduceMotion ? 0 : panelRadius,
           }}
-        />
+        >
         <EarthOrnaments
           variant="gifts"
         />
@@ -406,6 +405,7 @@ export default function Gifts() {
             </div>
           )}
         </div>
+        </motion.div>
       </section>
 
       {selectedGift && (

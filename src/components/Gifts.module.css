@@ -1,30 +1,18 @@
 .section {
   position: relative;
-
   width: 100%;
-
-  padding:
-    5rem
-    clamp(
-      1.25rem,
-      5vw,
-      4rem
-    )
-    9rem;
-
   overflow: hidden;
-
-  background:
-    var(--cream);
+  background: var(--cream-light);
 }
 
 .entryPanel {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--cream-light);
-  box-shadow: 0 -18px 45px rgba(63, 70, 53, 0.07);
-  pointer-events: none;
+  position: relative;
+  width: 100%;
+  padding: 5rem clamp(1.25rem, 5vw, 4rem) 9rem;
+  overflow: hidden;
+  background: var(--olive-dark);
+  color: var(--cream-light);
+  box-shadow: 0 -18px 45px rgba(39, 44, 34, 0.12);
   will-change: transform, border-radius;
 }
 
@@ -61,7 +49,7 @@
   text-transform: uppercase;
 
   color:
-    var(--olive);
+    rgba(246, 244, 238, 0.78);
 }
 
 .title {
@@ -85,7 +73,7 @@
   letter-spacing: -0.04em;
 
   color:
-    var(--olive-dark);
+    var(--cream-light);
 }
 
 .description {
@@ -109,7 +97,7 @@
   line-height: 1.7;
 
   color:
-    var(--text-soft);
+    rgba(246, 244, 238, 0.88);
 }
 
 .pixInfo {
@@ -126,7 +114,7 @@
   letter-spacing: 0.09em;
 
   color:
-    rgba(109, 112, 103, 0.72);
+    rgba(246, 244, 238, 0.75);
 }
 
 .grid {
@@ -533,14 +521,14 @@
 
   border:
     1px solid
-    rgba(105, 72, 51, 0.72);
+    rgba(246, 244, 238, 0.65);
 
   border-radius: 999px;
 
   background: transparent;
 
   color:
-    #694833;
+    var(--cream-light);
 
   font-family:
     var(--font-manrope),
@@ -566,10 +554,10 @@
     translateY(-2px);
 
   background:
-    #694833;
+    var(--cream-light);
 
   color:
-    #ffffff;
+    var(--olive-dark);
 }
 
 .modalBackdrop {
@@ -820,7 +808,7 @@
 @media (
   max-width: 1000px
 ) {
-  .section {
+  .entryPanel {
     padding-top: 4.5rem;
   }
 
@@ -842,7 +830,7 @@
 @media (
   max-width: 650px
 ) {
-  .section {
+  .entryPanel {
     padding:
       4rem
       1.2rem

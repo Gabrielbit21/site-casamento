@@ -87,8 +87,7 @@ export default function Hero() {
     "change",
     (latest) => {
       setHeaderVisible(
-        latest >= 0.22 &&
-          latest < 0.93
+        latest >= 0.16
       );
     }
   );
@@ -96,14 +95,14 @@ export default function Hero() {
   const mediaScale =
     useTransform(
       scrollYProgress,
-      [0.04, 0.9],
+      [0.04, 0.6],
       [1, 0.82]
     );
 
   const mediaRadius =
     useTransform(
       scrollYProgress,
-      [0.04, 0.9],
+      [0.04, 0.6],
       [
         "0px",
         "26px",
@@ -113,7 +112,7 @@ export default function Hero() {
   const overlayOpacity =
     useTransform(
       scrollYProgress,
-      [0, 0.15, 0.9],
+      [0, 0.15, 0.6],
       [1, 0.82, 0]
     );
 
@@ -123,7 +122,7 @@ export default function Hero() {
       id="inicio"
       className="hero-scroll"
       style={{
-        height: "142svh",
+        height: "175svh",
         pointerEvents: "none",
       }}
     >

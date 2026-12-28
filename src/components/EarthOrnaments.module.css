@@ -95,6 +95,10 @@
    PRESENTES
 ======================================== */
 
+.gifts .branch {
+  filter: brightness(0) invert(1);
+}
+
 .gifts .branchA {
   top: 4%;
   right: -88px;
