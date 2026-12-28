@@ -37,7 +37,8 @@ export default function GrandDay({ preview }: { preview: boolean }) {
             {hasMenu ? <div className={styles.menuList}>
               {weddingMenu.map(category => (
                 <details key={category.title} className={styles.category}>
-                  <summary>{category.title}</summary>
+                  <summary><span>{category.title}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
+                  {category.description && <p className={styles.menuNote}>{category.description}</p>}
                   <ul>{category.items.map(item => <li key={item}>{item}</li>)}</ul>
                 </details>
               ))}
