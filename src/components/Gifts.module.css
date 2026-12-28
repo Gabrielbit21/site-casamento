@@ -4,7 +4,7 @@
   width: 100%;
 
   padding:
-    8.5rem
+    5rem
     clamp(
       1.25rem,
       5vw,
@@ -15,7 +15,17 @@
   overflow: hidden;
 
   background:
-    var(--cream-light);
+    var(--cream);
+}
+
+.entryPanel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--cream-light);
+  box-shadow: 0 -18px 45px rgba(63, 70, 53, 0.07);
+  pointer-events: none;
+  will-change: transform, border-radius;
 }
 
 .contentLayer {
@@ -811,7 +821,7 @@
   max-width: 1000px
 ) {
   .section {
-    padding-top: 7rem;
+    padding-top: 4.5rem;
   }
 
   .grid {
@@ -834,7 +844,7 @@
 ) {
   .section {
     padding:
-      6.5rem
+      4rem
       1.2rem
       7rem;
   }

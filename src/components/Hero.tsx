@@ -5,16 +5,43 @@ import Image from "next/image";
 import {
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 
 import {
+  useEffect,
   useRef,
   useState,
 } from "react";
 
+const VIDEO_SRC = "/videos/pre-wedding-teste.mp4";
+
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const [videoAvailable, setVideoAvailable] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
+  // Preserve the approved photo until the local video can play.
+  useEffect(() => {
+    if (reduceMotion) return;
+    const controller = new AbortController();
+    fetch(VIDEO_SRC, {
+      method: "HEAD",
+      cache: "no-cache",
+      signal: controller.signal,
+    }).then((response) => {
+      const contentType = response.headers.get("content-type") ?? "";
+      if (response.ok && (contentType.includes("video/") || contentType.includes("application/octet-stream"))) {
+        setVideoAvailable(true);
+      }
+    }).catch(() => {
+      // The original photo remains visible if the file is unavailable.
+    });
+    return () => controller.abort();
+  }, [reduceMotion]);
+
   const heroRef =
     useRef<HTMLElement>(
       null
@@ -60,8 +87,8 @@ export default function Hero() {
     "change",
     (latest) => {
       setHeaderVisible(
-        latest >= 0.38 &&
-          latest < 0.84
+        latest >= 0.22 &&
+          latest < 0.93
       );
     }
   );
@@ -69,14 +96,14 @@ export default function Hero() {
   const mediaScale =
     useTransform(
       scrollYProgress,
-      [0.12, 0.82],
+      [0.04, 0.9],
       [1, 0.82]
     );
 
   const mediaRadius =
     useTransform(
       scrollYProgress,
-      [0.12, 0.82],
+      [0.04, 0.9],
       [
         "0px",
         "26px",
@@ -86,7 +113,7 @@ export default function Hero() {
   const overlayOpacity =
     useTransform(
       scrollYProgress,
-      [0.02, 0.24],
+      [0.02, 0.38],
       [1, 0.32]
     );
 
@@ -96,7 +123,7 @@ export default function Hero() {
       id="inicio"
       className="hero-scroll"
       style={{
-        height: "155vh",
+        height: "130svh",
         pointerEvents: "none",
       }}
     >
@@ -105,10 +132,10 @@ export default function Hero() {
           className="hero-media"
           style={{
             scale:
-              mediaScale,
+              reduceMotion ? 1 : mediaScale,
 
             borderRadius:
-              mediaRadius,
+              reduceMotion ? 0 : mediaRadius,
           }}
         >
           <div className="hero-background">
@@ -121,6 +148,33 @@ export default function Hero() {
               sizes="100vw"
               className="hero-image"
             />
+            {videoAvailable && !reduceMotion && (
+              <video
+                src={VIDEO_SRC}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className="hero-image"
+                onPlaying={() => setVideoPlaying(true)}
+                onError={() => {
+                  setVideoPlaying(false);
+                  setVideoAvailable(false);
+                }}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "block",
+                  opacity: videoPlaying ? 1 : 0,
+                  transition: "opacity 240ms ease",
+                  pointerEvents: "none",
+                }}
+              />
+            )}
           </div>
 
           <motion.div

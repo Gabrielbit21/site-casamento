@@ -327,7 +327,7 @@ button {
   position: relative;
   z-index: 15;
   width: 100%;
-  padding: 9rem clamp(1.5rem, 5vw, 5rem) 11rem;
+  padding: 6rem clamp(1.5rem, 5vw, 5rem) 4.5rem;
   background: var(--cream-light);
 }
 
@@ -553,7 +553,7 @@ button {
   position: relative;
   z-index: 20;
   width: 100%;
-  padding: 8rem clamp(1.5rem, 5vw, 5rem) 9rem;
+  padding: 4.5rem clamp(1.5rem, 5vw, 5rem) 4.5rem;
   background: var(--olive-dark);
   color: var(--cream-light);
   overflow: hidden;
@@ -1056,7 +1056,7 @@ button {
   }
 
   .gallery-section {
-    padding: 7rem 1.2rem;
+    padding: 4.5rem 1.2rem 3.75rem;
   }
 
   .gallery-heading {
@@ -1109,7 +1109,7 @@ button {
   }
 
   .wedding-section {
-    padding: 6.5rem 1.2rem 7rem;
+    padding: 4rem 1.2rem 4rem;
   }
 
   .wedding-intro {

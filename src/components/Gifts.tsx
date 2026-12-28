@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -107,6 +109,17 @@ function formatCurrency(
 }
 
 export default function Gifts() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "start center"],
+  });
+  const panelY = useTransform(scrollYProgress, [0, 1], [64, 0]);
+  const panelRadius = useTransform(scrollYProgress, [0, 1], [30, 0]);
+  const headingY = useTransform(scrollYProgress, [0, 0.85], [20, 0]);
+  const headingOpacity = useTransform(scrollYProgress, [0, 0.85], [0.75, 1]);
+
   const [showAll, setShowAll] =
     useState(false);
 
@@ -161,8 +174,18 @@ export default function Gifts() {
     <>
       <section
         id="presentes"
+        ref={sectionRef}
         className={styles.section}
       >
+        <motion.div
+          aria-hidden="true"
+          className={styles.entryPanel}
+          style={{
+            y: reduceMotion ? 0 : panelY,
+            borderTopLeftRadius: reduceMotion ? 0 : panelRadius,
+            borderTopRightRadius: reduceMotion ? 0 : panelRadius,
+          }}
+        />
         <EarthOrnaments
           variant="gifts"
         />
@@ -172,7 +195,13 @@ export default function Gifts() {
             styles.contentLayer
           }
         >
-          <div className={styles.heading}>
+          <motion.div
+            className={styles.heading}
+            style={{
+              y: reduceMotion ? 0 : headingY,
+              opacity: reduceMotion ? 1 : headingOpacity,
+            }}
+          >
             <p className={styles.label}>
               LISTA DE PRESENTES
             </p>
@@ -197,7 +226,7 @@ export default function Gifts() {
               O valor de cada presente será
               enviado diretamente via Pix.
             </p>
-          </div>
+          </motion.div>
 
           <div className={styles.grid}>
             {visibleGifts.map((gift) => {
