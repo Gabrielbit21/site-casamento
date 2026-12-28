@@ -22,11 +22,11 @@ const ceremonyDirectionsUrl =
 ======================================== */
 
 const receptionAddress =
-  "R. Amílton Schelb, 10 - Pampulha, Cataguases - MG, 36774-778";
+  "Avenida Sizenando Dutra de Siqueira, 503, Cataguases, MG, 36774-770";
 
 const receptionMapQuery =
   encodeURIComponent(
-    `Espaço de Festas Nete Titoneli, ${receptionAddress}`
+    `Espaço Vivace - Festas e Eventos, ${receptionAddress}`
   );
 
 const receptionMapsEmbedUrl =
@@ -51,7 +51,7 @@ const calendarDetails =
       "",
       "Cerimônia às 15:30 na Primeira Igreja Metodista Wesleyana, em Cataguases - MG.",
       "",
-      "Após a cerimônia, a recepção acontecerá no Espaço de Festas Nete Titoneli.",
+      "Após a cerimônia, a recepção acontecerá no Espaço Vivace - Festas e Eventos.",
       receptionAddress,
     ].join("\n")
   );
@@ -173,10 +173,12 @@ export default function WeddingDetails() {
               </p>
 
               <h3>
-                Espaço de Festas
+                Espaço Vivace
                 <br />
-                Nete Titoneli
+                Festas e Eventos
               </h3>
+
+              <p className="wedding-card-text">{receptionAddress}</p>
 
               <p className="wedding-card-text">
                 <strong>
@@ -194,7 +196,7 @@ export default function WeddingDetails() {
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Mapa do Espaço de Festas Nete Titoneli em Cataguases"
+                title="Mapa do Espaço Vivace - Festas e Eventos em Cataguases"
               />
             </div>
 

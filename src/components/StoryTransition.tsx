@@ -14,14 +14,14 @@ export default function StoryTransition() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "start center"],
+    offset: ["start end", "start 0.1"],
   });
 
-  const panelY = useTransform(scrollYProgress, [0, 1], [64, 0]);
-  const panelScaleX = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
-  const panelRadius = useTransform(scrollYProgress, [0, 1], [30, 0]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [0.75, 1]);
-  const contentY = useTransform(scrollYProgress, [0, 0.85], [20, 0]);
+  const panelY = useTransform(scrollYProgress, [0, 1], [150, 0]);
+  const panelScaleX = useTransform(scrollYProgress, [0, 1], [0.90, 1]);
+  const panelRadius = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0.12, 0.95], [0.45, 1]);
+  const contentY = useTransform(scrollYProgress, [0, 0.85], [42, 0]);
 
   return (
     <section
@@ -51,6 +51,10 @@ export default function StoryTransition() {
               <br />
               está prestes a iniciar.
             </h2>
+            <p className="story-text" style={{ marginTop: "1.8rem" }}>
+              Queremos viver este dia tão especial ao lado de quem faz parte da nossa história.
+              Será uma alegria ter você conosco para celebrar o amor e o início da nossa vida a dois.
+            </p>
           </motion.div>
         </motion.section>
       </div>

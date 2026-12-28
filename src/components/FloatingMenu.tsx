@@ -24,7 +24,7 @@ const navigationItems = [
     target: "inicio",
   },
   {
-    label: "Nossas fotos",
+    label: "Ensaio pré-casamento",
     target: "fotos",
   },
   {

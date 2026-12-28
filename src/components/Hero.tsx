@@ -113,8 +113,8 @@ export default function Hero() {
   const overlayOpacity =
     useTransform(
       scrollYProgress,
-      [0.02, 0.38],
-      [1, 0.32]
+      [0, 0.15, 0.9],
+      [1, 0.82, 0]
     );
 
   return (
@@ -123,7 +123,7 @@ export default function Hero() {
       id="inicio"
       className="hero-scroll"
       style={{
-        height: "130svh",
+        height: "142svh",
         pointerEvents: "none",
       }}
     >
@@ -157,7 +157,6 @@ export default function Hero() {
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
-                className="hero-image"
                 onPlaying={() => setVideoPlaying(true)}
                 onError={() => {
                   setVideoPlaying(false);
@@ -169,6 +168,9 @@ export default function Hero() {
                   width: "100%",
                   height: "100%",
                   display: "block",
+                  objectFit: "cover",
+                  objectPosition: "center center",
+                  transform: "scale(1.04)",
                   opacity: videoPlaying ? 1 : 0,
                   transition: "opacity 240ms ease",
                   pointerEvents: "none",

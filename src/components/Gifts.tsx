@@ -113,12 +113,12 @@ export default function Gifts() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "start center"],
+    offset: ["start end", "start 0.1"],
   });
-  const panelY = useTransform(scrollYProgress, [0, 1], [64, 0]);
-  const panelRadius = useTransform(scrollYProgress, [0, 1], [30, 0]);
-  const headingY = useTransform(scrollYProgress, [0, 0.85], [20, 0]);
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.85], [0.75, 1]);
+  const panelY = useTransform(scrollYProgress, [0, 1], [150, 0]);
+  const panelRadius = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const headingY = useTransform(scrollYProgress, [0, 0.85], [42, 0]);
+  const headingOpacity = useTransform(scrollYProgress, [0.12, 0.95], [0.45, 1]);
 
   const [showAll, setShowAll] =
     useState(false);

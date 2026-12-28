@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import styles from "./Gallery.module.css";
 
 import EarthOrnaments from "@/components/EarthOrnaments";
 
@@ -40,17 +42,17 @@ const photos = [
    */
 ];
 
-const INITIAL_VISIBLE_PHOTOS = 6;
+const INITIAL_VISIBLE_PHOTOS = 4;
 
 export default function Gallery() {
   const [showAll, setShowAll] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const [selectedPhoto, setSelectedPhoto] =
     useState<number | null>(null);
 
-  const visiblePhotos = showAll
-    ? photos
-    : photos.slice(0, INITIAL_VISIBLE_PHOTOS);
+  const previewPhotos = photos.slice(0, INITIAL_VISIBLE_PHOTOS);
+  const remainingPhotos = photos.slice(INITIAL_VISIBLE_PHOTOS);
 
   const currentPhoto =
     selectedPhoto !== null
@@ -135,91 +137,88 @@ export default function Gallery() {
     <>
       <section
         className="gallery-section"
-        style={{
-          paddingBottom:
-            "clamp(3.5rem, 5vw, 5rem)",
-        }}
+        aria-labelledby="pre-wedding-gallery-title"
+        style={{ paddingBlock: "clamp(2.5rem, 5vw, 4rem)" }}
       >
-        <EarthOrnaments
-          variant="gallery"
-        />
+        <EarthOrnaments variant="gallery" />
+        <div className={styles.content}>
+          <h2 id="pre-wedding-gallery-title" className={styles.label}>
+            ENSAIO PRÉ-CASAMENTO
+          </h2>
 
-        <div
-          style={{
-            position: "relative",
-            zIndex: 1,
-          }}
-        >
-          <div className="gallery-heading">
-            <p className="section-label">
-              NOSSAS FOTOS
-            </p>
-
-            <h2>
-              Memórias que
-              <br />
-              trouxeram a gente até aqui.
-            </h2>
-
-            <p>
-              Entre encontros, viagens, risadas e
-              pequenos instantes, fomos escrevendo
-              uma história que agora nos conduz ao
-              nosso grande dia.
-            </p>
-          </div>
-
-          <div className="gallery-grid">
-          {visiblePhotos.map(
-            (photo, index) => (
-              <button
-                type="button"
-                className="gallery-item"
-                key={photo.src}
-                onClick={() =>
-                  openPhoto(index)
-                }
-                aria-label={`Abrir fotografia ${
-                  index + 1
-                }`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="
-                    (max-width: 600px) 100vw,
-                    (max-width: 1000px) 50vw,
-                    33vw
-                  "
-                  className="gallery-image"
-                />
-
-                <span className="gallery-hover">
-                  <span>Ver foto</span>
-                </span>
-              </button>
-            )
-          )}
-          </div>
-
-          {hasMorePhotos && (
-            <div className="gallery-more-wrapper">
-              <button
-                type="button"
-                className="gallery-more"
-                onClick={() =>
-                  setShowAll(
-                    (current) => !current
-                  )
-                }
-              >
-                {showAll
-                  ? "Ver menos"
-                  : "Ver mais"}
-              </button>
+          <div className={styles.preview}>
+            <div className={styles.mosaic}>
+              {previewPhotos.map((photo, index) => (
+                <button
+                  type="button"
+                  className={styles.tile}
+                  key={photo.src}
+                  onClick={() => openPhoto(index)}
+                  aria-label={`Abrir fotografia ${index + 1}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 440px) 50vw, 195px"
+                    className="gallery-image"
+                  />
+                </button>
+              ))}
             </div>
-          )}
+
+            {hasMorePhotos && (
+              <button
+                type="button"
+                className={styles.toggle}
+                onClick={() => setShowAll((current) => !current)}
+                aria-expanded={showAll}
+                aria-controls="pre-wedding-more-photos"
+              >
+                {showAll ? "Ver menos" : "Ver mais"}
+                <span aria-hidden="true">{showAll ? "−" : "+"}</span>
+              </button>
+            )}
+          </div>
+
+          <div id="pre-wedding-more-photos">
+            <AnimatePresence initial={false}>
+              {showAll && (
+                <motion.div
+                  key="remaining-photos"
+                  initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.48,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <div className={styles.expandedGrid}>
+                    {remainingPhotos.map((photo, index) => (
+                      <button
+                        type="button"
+                        className="gallery-item"
+                        key={photo.src}
+                        onClick={() => openPhoto(index + INITIAL_VISIBLE_PHOTOS)}
+                        aria-label={`Abrir fotografia ${index + INITIAL_VISIBLE_PHOTOS + 1}`}
+                      >
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 440px) 90vw, 390px"
+                          className="gallery-image"
+                        />
+                        <span className="gallery-hover"><span>Ver foto</span></span>
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </section>
 

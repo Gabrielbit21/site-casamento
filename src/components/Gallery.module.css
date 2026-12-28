@@ -1,0 +1,114 @@
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.label {
+  margin: 0 auto 1.4rem;
+  padding-inline: 0.2rem;
+  text-align: center;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.32em;
+  color: var(--olive);
+}
+
+.preview {
+  position: relative;
+  width: min(100%, 390px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 15px 38px rgba(48, 54, 44, 0.1);
+}
+
+.mosaic {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--cream-light);
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: block;
+  border: 0;
+  appearance: none;
+  background: #dedfd7;
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+.toggle {
+  position: absolute;
+  z-index: 3;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.7rem 1.45rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  background: rgba(63, 70, 53, 0.9);
+  box-shadow: 0 6px 22px rgba(20, 22, 18, 0.2);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.toggle span {
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.toggle:hover, .toggle:focus-visible {
+  background: var(--olive-dark);
+}
+
+.expandedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 390px));
+  justify-content: center;
+  gap: 1rem;
+  width: min(100%, 796px);
+  margin: 0 auto;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 650px) {
+  .label {
+    font-size: 0.58rem;
+    letter-spacing: 0.23em;
+  }
+
+  .expandedGrid {
+    width: min(100%, 390px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
