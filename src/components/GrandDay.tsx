@@ -48,9 +48,7 @@ export default function GrandDay({ preview }: { preview: boolean }) {
       )}
       <Guestbook preview={preview} />
       <footer className={styles.footer}>
-        <Image src="/images/monograma-gl-branco-site.png" width={90} height={90} alt="G&L" className={styles.monogram} />
-        <h2>Obrigado por fazer parte da nossa história.</h2>
-        <p>Gabriel &amp; Luana · 28.08.2027</p>
+        <p>Com carinho, Gabriel &amp; Luana.</p>
       </footer>
       <FloatingMenu greatDay preview={preview} hasMenu={hasMenu || preview} />
     </main>
