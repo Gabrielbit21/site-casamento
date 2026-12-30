@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import DynamicThemeTest from "@/components/DynamicThemeTest";
 import Gallery from "@/components/Gallery";
 import StoryTransition from "@/components/StoryTransition";
 import WeddingDetails from "@/components/WeddingDetails";
@@ -21,6 +22,7 @@ export default async function Home({ searchParams }: { searchParams: WeddingSear
   return (
     <main>
       <WeddingModeRefresh mode="pre" />
+      <DynamicThemeTest />
       <Hero />
 
       <div id="fotos">

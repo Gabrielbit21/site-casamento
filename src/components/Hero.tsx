@@ -121,6 +121,7 @@ export default function Hero() {
     <section
       ref={heroRef}
       id="inicio"
+      data-theme-surface="light"
       className="hero-scroll"
       style={{
         height: "175svh",

@@ -71,6 +71,7 @@ export default function WeddingDetails({ greatDay = false }: { greatDay?: boolea
   return (
     <section
       id="casamento"
+      data-theme-surface="green"
       className="wedding-section"
     >
       <div className="wedding-shell">

@@ -175,11 +175,13 @@ export default function Gifts() {
     <>
       <section
         id="presentes"
+        data-theme-surface="light"
         className={styles.section}
       >
         <div ref={sectionRef} className={styles.transition}>
           <motion.div
             className={styles.entryPanel}
+            data-theme-surface="green"
             style={{
               y: reduceMotion ? 0 : panelY,
               scaleX: reduceMotion ? 1 : panelScaleX,
@@ -222,7 +224,7 @@ export default function Gifts() {
           </motion.div>
         </div>
 
-        <div className={styles.giftBody}>
+        <div className={styles.giftBody} data-theme-surface="green">
           <div className={styles.contentLayer}>
           <div className={styles.grid}>
             {visibleGifts.map((gift) => {

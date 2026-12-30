@@ -560,6 +560,7 @@ export default function MomentsFeed({ preview = false }: { preview?: boolean }) 
 
   return (
     <section
+      data-theme-surface="light"
       className={
         styles.section
       }

@@ -27,11 +27,13 @@ export default function StoryTransition() {
     <section
       ref={sectionRef}
       className={styles.transition}
+      data-theme-surface="light"
       style={{ pointerEvents: "none" }}
     >
       <div className={styles.sticky}>
         <motion.section
           className="story-panel"
+          data-theme-surface="green"
           style={{
             y: reduceMotion ? 0 : panelY,
             scaleX: reduceMotion ? 1 : panelScaleX,

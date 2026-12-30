@@ -28,11 +28,13 @@ export default function WhiteTransition() {
     <section
       ref={sectionRef}
       className={styles.transition}
+      data-theme-surface="green"
       style={{ pointerEvents: "none" }}
     >
       <div className={styles.sticky}>
         <motion.section
           className={styles.panel}
+          data-theme-surface="light"
           style={{
             y: reduceMotion ? 0 : panelY,
             scaleX: reduceMotion ? 1 : panelScaleX,

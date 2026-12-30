@@ -121,6 +121,7 @@ export default function Gallery() {
     <>
       <section
         className="gallery-section"
+        data-theme-surface="light"
         aria-labelledby="pre-wedding-gallery-title"
         style={{ paddingBlock: "clamp(2.5rem, 5vw, 4rem)" }}
       >
