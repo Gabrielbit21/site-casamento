@@ -23,7 +23,7 @@
   transform-origin: center bottom;
   background: var(--olive-dark);
   color: var(--cream-light);
-  box-shadow: 0 -25px 80px rgba(39, 44, 34, 0.12);
+  box-shadow: none;
   will-change: transform, border-radius;
 }
 

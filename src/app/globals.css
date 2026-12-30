@@ -5,9 +5,9 @@
 ======================================== */
 
 :root {
-  --cream: #f6f4ee;
   --cream-light: #fbfaf7;
-  --paper: #f8f6f1;
+  --cream: var(--cream-light);
+  --paper: var(--cream-light);
 
   --olive: #6d7653;
   --olive-dark: #3f4635;
@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--cream-light);
 }
 
 body {
@@ -89,14 +90,14 @@ button {
   overflow: hidden;
   transform-origin: center center;
   will-change: transform, border-radius;
-  box-shadow: 0 30px 90px rgba(48, 54, 44, 0.1);
+  box-shadow: none;
 }
 
 .hero-background {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #c8ccbf;
+  background: var(--cream-light);
 }
 
 .hero-image {
@@ -236,7 +237,7 @@ button {
   transform-origin: center bottom;
   background: var(--olive-dark);
   color: var(--cream-light);
-  box-shadow: 0 -25px 80px rgba(39, 44, 34, 0.12);
+  box-shadow: none;
   will-change: transform, border-radius;
 }
 
@@ -1214,7 +1215,7 @@ button {
 .section-light {
   position: relative;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--cream-light);
 }
 
 .section-light::before,
