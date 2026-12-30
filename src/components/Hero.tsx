@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import {
   motion,
   useMotionValueEvent,
@@ -21,29 +19,8 @@ const VIDEO_START_PROGRESS = 0.6;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [videoAvailable, setVideoAvailable] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoStage, setVideoStage] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Preserve the approved photo until the local video can play.
-  useEffect(() => {
-    if (reduceMotion) return;
-    const controller = new AbortController();
-    fetch(VIDEO_SRC, {
-      method: "HEAD",
-      cache: "no-cache",
-      signal: controller.signal,
-    }).then((response) => {
-      const contentType = response.headers.get("content-type") ?? "";
-      if (response.ok && (contentType.includes("video/") || contentType.includes("application/octet-stream"))) {
-        setVideoAvailable(true);
-      }
-    }).catch(() => {
-      // The original photo remains visible if the file is unavailable.
-    });
-    return () => controller.abort();
-  }, [reduceMotion]);
 
   const heroRef =
     useRef<HTMLElement>(
@@ -93,16 +70,15 @@ export default function Hero() {
         latest >= 0.16
       );
       setVideoStage(latest >= VIDEO_START_PROGRESS);
-      if (latest < VIDEO_START_PROGRESS) setVideoPlaying(false);
     }
   );
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !videoAvailable || reduceMotion) return;
+    if (!video) return;
 
     // Only play once the media reaches its final reduced size.
-    if (!videoStage) {
+    if (!videoStage || reduceMotion) {
       video.pause();
       if (video.currentTime !== 0) {
         try { video.currentTime = 0; } catch { /* Metadata may still be loading. */ }
@@ -112,10 +88,10 @@ export default function Hero() {
 
     video.muted = true;
     void video.play().catch(() => {
-      // Keep the photo visible if the browser prevents playback.
+      // Keep the video paused if the browser prevents playback.
     });
     return () => video.pause();
-  }, [videoStage, videoAvailable, reduceMotion]);
+  }, [videoStage, reduceMotion]);
 
   const mediaScale =
     useTransform(
@@ -163,45 +139,26 @@ export default function Hero() {
           }}
         >
           <div className="hero-background">
-            <Image
-              src="/images/testes/casal-jardim.jpg"
-              alt="Gabriel e Luana"
-              fill
-              priority
-              quality={90}
-              sizes="100vw"
-              className="hero-image"
+            <video
+              ref={videoRef}
+              src={VIDEO_SRC}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                display: "block",
+                objectFit: "cover",
+                objectPosition: "center center",
+                transform: "scale(1.04)",
+                pointerEvents: "none",
+              }}
             />
-            {videoAvailable && !reduceMotion && (
-              <video
-                ref={videoRef}
-                src={VIDEO_SRC}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                onPlaying={() => setVideoPlaying(true)}
-                onPause={() => setVideoPlaying(false)}
-                onError={() => {
-                  setVideoPlaying(false);
-                  setVideoAvailable(false);
-                }}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  display: "block",
-                  objectFit: "cover",
-                  objectPosition: "center center",
-                  transform: "scale(1.04)",
-                  opacity: videoStage && videoPlaying ? 1 : 0,
-                  transition: "opacity 240ms ease",
-                  pointerEvents: "none",
-                }}
-              />
-            )}
           </div>
 
           <motion.div
