@@ -17,11 +17,14 @@ import {
 } from "react";
 
 const VIDEO_SRC = "/videos/pre-wedding-teste.mp4";
+const VIDEO_START_PROGRESS = 0.6;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const [videoAvailable, setVideoAvailable] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoStage, setVideoStage] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Preserve the approved photo until the local video can play.
   useEffect(() => {
@@ -89,20 +92,42 @@ export default function Hero() {
       setHeaderVisible(
         latest >= 0.16
       );
+      setVideoStage(latest >= VIDEO_START_PROGRESS);
+      if (latest < VIDEO_START_PROGRESS) setVideoPlaying(false);
     }
   );
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !videoAvailable || reduceMotion) return;
+
+    // Only play once the media reaches its final reduced size.
+    if (!videoStage) {
+      video.pause();
+      if (video.currentTime !== 0) {
+        try { video.currentTime = 0; } catch { /* Metadata may still be loading. */ }
+      }
+      return;
+    }
+
+    video.muted = true;
+    void video.play().catch(() => {
+      // Keep the photo visible if the browser prevents playback.
+    });
+    return () => video.pause();
+  }, [videoStage, videoAvailable, reduceMotion]);
 
   const mediaScale =
     useTransform(
       scrollYProgress,
-      [0.04, 0.6],
+      [0.04, VIDEO_START_PROGRESS],
       [1, 0.82]
     );
 
   const mediaRadius =
     useTransform(
       scrollYProgress,
-      [0.04, 0.6],
+      [0.04, VIDEO_START_PROGRESS],
       [
         "0px",
         "26px",
@@ -112,7 +137,7 @@ export default function Hero() {
   const overlayOpacity =
     useTransform(
       scrollYProgress,
-      [0, 0.15, 0.6],
+      [0, 0.15, VIDEO_START_PROGRESS],
       [1, 0.82, 0]
     );
 
@@ -149,14 +174,15 @@ export default function Hero() {
             />
             {videoAvailable && !reduceMotion && (
               <video
+                ref={videoRef}
                 src={VIDEO_SRC}
-                autoPlay
                 muted
                 loop
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
                 onPlaying={() => setVideoPlaying(true)}
+                onPause={() => setVideoPlaying(false)}
                 onError={() => {
                   setVideoPlaying(false);
                   setVideoAvailable(false);
@@ -170,7 +196,7 @@ export default function Hero() {
                   objectFit: "cover",
                   objectPosition: "center center",
                   transform: "scale(1.04)",
-                  opacity: videoPlaying ? 1 : 0,
+                  opacity: videoStage && videoPlaying ? 1 : 0,
                   transition: "opacity 240ms ease",
                   pointerEvents: "none",
                 }}
