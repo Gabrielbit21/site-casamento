@@ -113,8 +113,8 @@ export default function Hero() {
   const overlayOpacity =
     useTransform(
       scrollYProgress,
-      [0, 0.15, VIDEO_START_PROGRESS],
-      [1, 0.82, 0]
+      [0, 0.025, 0.16],
+      [1, 0.7, 0]
     );
 
   return (
@@ -161,13 +161,12 @@ export default function Hero() {
             />
           </div>
 
-          <motion.div
-            className="hero-overlay"
-            style={{
-              opacity:
-                overlayOpacity,
-            }}
-          />
+          {!videoStage && (
+            <motion.div
+              className="hero-overlay"
+              style={{ opacity: overlayOpacity }}
+            />
+          )}
         </motion.div>
 
         <motion.header

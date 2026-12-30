@@ -118,12 +118,10 @@ button {
   z-index: 2;
   background: linear-gradient(
     180deg,
-    rgba(249, 248, 244, 0.62) 0%,
-    rgba(247, 246, 241, 0.56) 50%,
-    rgba(247, 246, 241, 0.62) 100%
+    rgba(249, 248, 244, 0.22) 0%,
+    rgba(247, 246, 241, 0.34) 50%,
+    rgba(247, 246, 241, 0.22) 100%
   );
-  backdrop-filter: saturate(82%);
-  -webkit-backdrop-filter: saturate(82%);
   pointer-events: none;
 }
 
