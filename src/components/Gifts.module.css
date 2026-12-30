@@ -911,3 +911,11 @@
       column;
   }
 }
+:global(html[data-edge-test="true"]) .modalBackdrop {
+  padding-top: max(1.25rem, var(--edge-safe-top, 0px));
+  padding-bottom: max(1.25rem, var(--edge-safe-bottom, 0px));
+}
+:global(html[data-edge-test="true"]) .modal {
+  max-height: calc(100dvh - max(1.25rem, var(--edge-safe-top, 0px)) - max(1.25rem, var(--edge-safe-bottom, 0px)));
+  overflow-y: auto;
+}

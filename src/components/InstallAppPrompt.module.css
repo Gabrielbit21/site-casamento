@@ -1,7 +1,7 @@
 .prompt {
   position: fixed;
   left: 50%;
-  bottom: 1.25rem;
+  bottom: calc(1.25rem + var(--edge-safe-bottom, 0px));
   z-index: 9800;
 
   width: min(
@@ -253,7 +253,7 @@
 
 @media (max-width: 560px) {
   .prompt {
-    bottom: 0.75rem;
+    bottom: calc(0.75rem + var(--edge-safe-bottom, 0px));
 
     width:
       calc(100vw - 1.5rem);

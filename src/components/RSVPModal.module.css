@@ -1423,3 +1423,19 @@
     transition: none;
   }
 }
+:global(html[data-edge-test="true"]) .overlay {
+  padding-top: max(1.5rem, var(--edge-safe-top, 0px));
+  padding-bottom: max(1.5rem, var(--edge-safe-bottom, 0px));
+}
+:global(html[data-edge-test="true"]) .modal {
+  max-height: calc(100dvh - max(1.5rem, var(--edge-safe-top, 0px)) - max(1.5rem, var(--edge-safe-bottom, 0px)));
+}
+@media (max-width: 640px) {
+  :global(html[data-edge-test="true"]) .overlay {
+    padding-top: var(--edge-safe-top, 0px);
+    padding-bottom: var(--edge-safe-bottom, 0px);
+  }
+  :global(html[data-edge-test="true"]) .modal {
+    max-height: min(94svh, calc(100dvh - var(--edge-safe-top, 0px) - var(--edge-safe-bottom, 0px)));
+  }
+}

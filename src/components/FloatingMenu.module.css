@@ -7,8 +7,8 @@
 
   position: fixed;
 
-  right: 1.6rem;
-  bottom: 1.6rem;
+  right: calc(1.6rem + var(--edge-safe-right, 0px));
+  bottom: calc(1.6rem + var(--edge-safe-bottom, 0px));
 
   z-index: 96;
 
@@ -779,9 +779,9 @@ i:nth-child(3) {
   max-width: 600px
 ) {
   .wrapper {
-    right: 1rem;
+    right: calc(1rem + var(--edge-safe-right, 0px));
 
-    bottom: 1rem;
+    bottom: calc(1rem + var(--edge-safe-bottom, 0px));
   }
 
   .panel {
@@ -815,4 +815,8 @@ i:nth-child(3) {
     width: 19px;
     height: 15px;
   }
+}
+:global(html[data-edge-test="true"]) .panel {
+  max-height: calc(100dvh - var(--edge-safe-top, 0px) - var(--edge-safe-bottom, 0px) - 6rem);
+  overflow-y: auto;
 }
